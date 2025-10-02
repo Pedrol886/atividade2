@@ -1,0 +1,137 @@
+:root{
+    --bg:#0f1724;           /* fundo principal */
+    --card:#0b1220;         /* cartão */
+    --accent:#06b6d4;       /* cor de destaque */
+    --muted:#94a3b8;        /* texto secundário */
+    --glass: rgba(255,255,255,0.04);
+    --radius:14px;
+    --shadow: 0 8px 30px rgba(2,6,23,0.6);
+    --success: #10b981;
+    --danger:  #ef4444;
+    --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  
+  *{box-sizing:border-box}
+  html,body{
+    height:100%;
+    margin:0;
+    font-family:var(--font-sans);
+    background: linear-gradient(180deg, #071226 0%, #071a2b 50%, #0b2540 100%);
+    color: #e6eef6;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  
+  /* centro da página */
+  .wrapper{
+    min-height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 20px;
+  }
+  
+  /* cartão do formulário */
+  .card{
+    width:100%;
+    max-width:520px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+    border-radius: var(--radius);
+    padding:28px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(255,255,255,0.03);
+    backdrop-filter: blur(6px);
+  }
+  
+  /* título (se quiser adicionar) */
+  .card h1{
+    margin:0 0 12px 0;
+    font-size:20px;
+    letter-spacing:0.2px;
+  }
+  
+  /* layout dos campos */
+  .form-row{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:12px;
+    margin-bottom:16px;
+  }
+  
+  /* rótulos */
+  label{
+    display:block;
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  
+  /* inputs e select */
+  input[type="text"],
+  select{
+    width:100%;
+    padding:12px 14px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.04);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    color:inherit;
+    font-size:15px;
+    outline:none;
+    transition: box-shadow .18s ease, transform .12s ease, border-color .12s ease;
+  }
+  
+  /* foco elegante */
+  input[type="text"]:focus,
+  select:focus{
+    box-shadow: 0 6px 20px rgba(6,182,212,0.12);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  
+  /* botão principal */
+  button{
+    width:100%;
+    padding:12px 14px;
+    border-radius:10px;
+    border:0;
+    background: linear-gradient(90deg, var(--accent), #7dd3fc);
+    color:#062a35;
+    font-weight:700;
+    font-size:15px;
+    cursor:pointer;
+    box-shadow: 0 8px 20px rgba(6,182,212,0.12);
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+  }
+  button:hover{ transform: translateY(-3px); }
+  button:active{ transform: translateY(-1px); }
+  button:disabled{ opacity:.6; cursor:not-allowed; transform:none; }
+  #resultado{
+    margin-top:14px;
+    padding:12px;
+    border-radius:10px;
+    background:var(--glass);
+    color: #dff6f7;
+    font-weight:600;
+    display:none; 
+  }
+  .row-two{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:12px;
+  }
+  
+ 
+  #nome{
+    font-weight:600;
+  }
+  
+
+  .result-good{ color:var(--success); }
+  .result-bad{ color:var(--danger); }
+  
+
+  @media (max-width:520px){
+    .card{ padding:20px; border-radius:12px; }
+    .row-two{ grid-template-columns: 1fr; }
+  }
+  
